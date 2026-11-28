@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Un piccolo mondo tutto nostro ❤️</title>
+
+    <!-- Font principali del progetto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Collegamento al CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- DECORAZIONI DI SFONDO -->
+
+    <div class="decorations" aria-hidden="true">
+        <!-- Cuori -->
+        <span class="heart heart-1">♥</span>
+        <span class="heart heart-2">♡</span>
+        <span class="heart heart-3">ღ</span>
+        <span class="heart heart-4">♡</span>
+        <span class="heart heart-5">♥</span>
+        <span class="heart heart-6">♡</span>
+        <span class="heart heart-7">♥</span>
+        <span class="heart heart-8">♡</span>
+        <span class="heart heart-9">ღ</span>
+        <span class="heart heart-10">♥</span>
+        <span class="heart heart-11">♡</span>
+        <span class="heart heart-12">♥</span>
+        <span class="heart heart-13">ღ</span>
+        <span class="heart heart-14">♡</span>
+        <span class="heart heart-15">♥</span>
+        <span class="heart heart-16">♡</span>
+        <span class="heart heart-17">♥</span>
+        <span class="heart heart-18">ღ</span>
+
+        <!-- Stelline -->
+        <span class="sparkle sparkle-1">✦</span>
+        <span class="sparkle sparkle-2">✧</span>
+        <span class="sparkle sparkle-3">✧</span>
+        <span class="sparkle sparkle-4">✦</span>
+        <span class="sparkle sparkle-5">✧</span>
+        <span class="sparkle sparkle-6">✦</span>
+        <span class="sparkle sparkle-7">✧</span>
+        <span class="sparkle sparkle-8">✦</span>
+        <span class="sparkle sparkle-9">✧</span>
+        <span class="sparkle sparkle-10">✦</span>
+        <span class="sparkle sparkle-11">✧</span>
+        <span class="sparkle sparkle-12">✦</span>
+
+
+        <!-- Decorazioni aggiuntive sul lato destro -->
+        <span class="heart heart-19">♡</span>
+        <span class="heart heart-20">♥</span>
+        <span class="heart heart-21">ღ</span>
+        <span class="heart heart-22">♡</span>
+
+        <span class="sparkle sparkle-13">✦</span>
+        <span class="sparkle sparkle-14">✧</span>
+        <span class="sparkle sparkle-15">✦</span>
+
+    </div>
+
+    <!-- CONTENITORE PRINCIPALE -->
+    <main class="login-container">
+
+        <!-- =====================================
+             SEZIONE SINISTRA: CUORE PENDENTE
+        ====================================== -->
+
+        <section class="photo-section">
+
+            <div class="pendant">
+
+                <!-- Cordino che sostiene il cuore -->
+                <div class="string"></div>
+
+                <!-- Fiocco decorativo -->
+                <div class="bow">
+                    <span class="bow-left"></span>
+                    <span class="bow-right"></span>
+                    <span class="bow-center"></span>
+                </div>
+
+                <!-- Fotografia ritagliata a cuore -->
+                <div class="heart-frame">
+
+                <!-- Doppio bordo decorativo della cornice -->
+
+                <div class="heart-border heart-border-outer"></div>
+                <div class="heart-border heart-border-inner"></div>
+
+                <!-- Piccoli ornamenti dorati della cornice -->
+                <div class="heart-ornament ornament-left">✧</div>
+                <div class="heart-ornament ornament-right">✧</div>
+                <div class="heart-ornament ornament-top">❀</div>
+                <div class="heart-ornament ornament-bottom">✦</div>
+
+                    <!-- Finestra che mantiene ferma la sagoma del cuore -->
+                <div class="photo-window">
+
+                    <!-- Fotografia regolabile indipendentemente dal cuore -->
+                    <img
+                        src="assets/images/foto-login.jpeg"
+                        alt="Una nostra fotografia"
+                        id="couple-photo"
+                    >
+
+                </div>
+
+                    <!-- Segnaposto mostrato se manca la fotografia -->
+                    <div class="photo-placeholder" id="photo-placeholder">
+                        <span>♡</span>
+                        <p>La vostra foto<br>andrà qui</p>
+                    </div>
+
+                </div>
+
+                <!-- Piccolo dettaglio sotto il cuore -->
+                <div class="bottom-heart">♥</div>
+
+            </div>
+
+            <p class="photo-caption">
+                Una foto, mille storie.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             SEZIONE DESTRA: PASSCODE
+        ====================================== -->
+
+        <section class="login-section">
+
+            <div class="login-card">
+
+                <div class="ornament">
+                    <span></span>
+                    ♥
+                    <span></span>
+                </div>
+
+                <p class="eyebrow">
+                    un piccolo mondo tutto nostro
+                </p>
+
+                <h1>
+                    Benvenuta,<br>
+                    <em>topina mia</em>
+                </h1>
+
+                <p class="description">
+                    Ho preparato qualcosa di speciale.<br>
+                    Ma prima devi trovare la chiave...
+                </p>
+
+
+                <!-- FORM DEL PASSCODE -->
+                <form id="passcode-form">
+
+                    <label for="passcode">
+                        La nostra data speciale
+                    </label>
+
+                    <div class="input-container">
+
+                        <span>♥</span>
+
+                        <input
+                            type="password"
+                            id="passcode"
+                            placeholder="••••••••"
+                            maxlength="8"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <span>♥</span>
+
+                    </div>
+
+                    <p class="hint">
+                        Non c'è nessun segreto, è solo qualcosa di importante per noi ♡
+                    </p>
+
+                    <button type="submit" class="enter-button">
+                        Entra nel nostro mondo ♡
+                    </button>
+
+                    <!-- Messaggi di errore o successo -->
+                    <p id="feedback" aria-live="polite"></p>
+
+                </form>
+
+
+                <div class="card-footer">
+                    <span>fatto con amore</span>
+                    <span class="footer-heart">♥</span>
+                    <span>solo per te</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<!-- ==========================================
+     SCHERMATA 2 - LA DOMANDA
+     TODO: sostituire le immagini con i meme scelti
+=========================================== -->
+
+<section class="question-screen" id="question-screen" hidden>
+
+    <div class="question-card">
+
+        <!-- TODO: inserire qui il meme del gatto con le rose -->
+        <img
+            src="assets/images/gatto-rosa.jpg"
+            alt="Un gatto con un mazzo di rose"
+            class="question-meme"
+        >
+
+        <h1>Vuoi vedere cosa ho fatto per te?</h1>
+
+        <p>Ho preparato una piccola sorpresa... ♡</p>
+
+        <div class="question-buttons">
+            <button id="yes-button" class="yes-button">
+                Sì, assolutamenteee! ❤️
+            </button>
+
+            <button id="no-button" class="no-button">
+                No...
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Schermata mostrata dopo aver premuto NO -->
+    <div class="sad-card" id="sad-card" hidden>
+
+        <h2>Mi hai spezzato il corcirino:(</h2>
+
+        <!-- TODO: inserire qui il meme dell'animaletto triste -->
+        <img
+            src="assets/images/animale-triste.jpg"
+            alt="Un animaletto triste"
+            class="sad-meme"
+        >
+
+        <button id="back-button" class="yes-button">
+            Aspetta, ci ho ripensato (YAYYYY) ❤️
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     HOMEPAGE - IL NOSTRO PICCOLO MONDO
+=========================================== -->
+
+<section class="home-screen" id="home-screen" hidden>
+
+    <header class="home-header">
+
+        <span class="home-decoration">♡</span>
+
+        <p class="home-eyebrow">Un piccolo mondo tutto nostro</p>
+
+        <h1>Per noi, amore mio</h1>
+
+        <p class="home-intro">
+            Otto mesi di momenti, sorrisi e ricordi.
+            Ho raccolto qui un pezzettino del nostro mondo.
+        </p>
+
+        <span class="home-divider">✦ ❀ ✦</span>
+
+    </header>
+
+
+    
+    <!-- I QUATTRO ELEMENTI PRINCIPALI -->
+
+    <main class="home-options">
+
+        <!-- LETTERA -->
+        <a href="letter.html" class="home-card letter-card">
+
+            <span class="card-icon">✉</span>
+
+            <h2>Una lettera per te</h2>
+
+            <p>
+                Qualche parola che forse non riesco
+                sempre a dirti a voce.
+            </p>
+
+        </a>
+
+        <!-- GALLERIA -->
+        <a href="gallery.html" class="home-card gallery-card">
+
+            <span class="card-icon">♡</span>
+
+            <h2>I nostri ricordi</h2>
+
+            <p>
+                Piccoli frammenti di noi,
+                da rivivere ogni volta che vuoi.
+            </p>
+
+        </a>
+
+        <!-- LA NOSTRA CANZONE -->
+        <a href="music.html" class="home-card music-card">
+
+            <span class="card-icon">♫</span>
+
+            <h2>La nostra canzone</h2>
+
+            <p>
+                Ci sono melodie che raccontano
+                quello che le parole non riescono.
+            </p>
+
+        </a>
+
+        <!-- REGALO FINALE -->
+        <a href="gift.html" class="home-card gift-card">
+
+            <span class="card-icon">🎁</span>
+
+            <h2>Una sorpresa...</h2>
+
+            <p>
+                C'è ancora una piccola cosa
+                che ho tenuto nascosta per te.
+            </p>
+
+        </a>
+
+    </main>
+    
+    <footer class="home-footer">
+        <p>Con tutto il mio amore, oggi e ogni giorno. ♡</p>
+        <span>28 · 11 · 2026</span>
+        <!-- TODO: sostituire la data con quella che desideri -->
+    </footer>
+
+</section>
+
+
+    <!-- Collegamento a JavaScript -->
+    <script src="js/login.js"></script>
+
+</body>
+</html>

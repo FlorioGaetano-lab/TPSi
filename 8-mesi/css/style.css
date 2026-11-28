@@ -1,0 +1,3336 @@
+/* =====================================================
+   1. PALETTE COLORI
+   Modifica queste variabili per cambiare i colori
+   dell'intero sito.
+===================================================== */
+
+:root {
+    --pink: #F6DDE2;
+    --cream: #FFF6F0;
+    --cherry: #A91635;
+    --antique-rose: #D66B7E;
+    --burgundy: #713744;
+    --dusty-pink: #E9B8BF;
+    --white: #FFFCFA;
+
+    --shadow: 0 20px 55px rgba(113, 55, 68, 0.13);
+}
+
+
+/* =====================================================
+   2. RESET E IMPOSTAZIONI GENERALI
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255,255,255,0.8),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(214,107,126,0.13),
+            transparent 30%
+        ),
+        var(--pink);
+
+    color: var(--burgundy);
+
+    font-family: "Nunito", sans-serif;
+}
+
+
+/* =====================================================
+   3. DECORAZIONI DI SFONDO
+===================================================== */
+
+
+.decorations {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart,
+.sparkle {
+    position: absolute;
+    color: rgba(169, 22, 53, 0.25);
+    user-select: none;
+}
+
+/* Cuoricini distribuiti sui due lati */
+.heart {
+    font-size: 28px;
+    animation: floating 7s ease-in-out infinite;
+}
+
+.heart-1 {
+    top: 18%;
+    left: 9%;
+}
+
+.heart-2 {
+    top: 68%;
+    left: 22%;
+    animation-delay: -2s;
+}
+
+.heart-3 {
+    top: 25%;
+    right: 12%;
+    animation-delay: -4s;
+}
+
+.heart-4 {
+    bottom: 18%;
+    right: 22%;
+    animation-delay: -3s;
+}
+
+/* Stelline distribuite tra centro e lati */
+.sparkle {
+    font-size: 22px;
+    animation: sparkling 4s ease-in-out infinite;
+}
+
+.sparkle-1 {
+    top: 45%;
+    left: 32%;
+}
+
+.sparkle-2 {
+    bottom: 35%;
+    right: 12%;
+    animation-delay: -2s;
+}
+
+.sparkle-3 {
+    top: 12%;
+    right: 38%;
+    animation-delay: -1s;
+}
+
+/* Nuovi cuoricini */
+.heart-5 {
+    top: 45%;
+    left: 17%;
+    animation-delay: -1s;
+}
+
+.heart-6 {
+    top: 55%;
+    right: 8%;
+    animation-delay: -5s;
+}
+
+/* Nuove stelline */
+.sparkle-4 {
+    top: 30%;
+    right: 22%;
+    animation-delay: -3s;
+}
+
+.sparkle-5 {
+    bottom: 25%;
+    left: 38%;
+    animation-delay: -1.5s;
+}
+
+/* Nuovi cuori */
+.heart-7  { top: 8%; left: 28%; animation-delay: -3s; }
+.heart-8  { top: 35%; left: 5%; animation-delay: -5s; }
+.heart-9  { top: 55%; left: 32%; animation-delay: -1s; }
+.heart-10 { top: 85%; left: 38%; animation-delay: -4s; }
+.heart-11 { top: 10%; right: 28%; animation-delay: -2s; }
+.heart-12 { top: 42%; right: 5%; animation-delay: -6s; }
+.heart-13 { top: 65%; right: 35%; animation-delay: -3s; }
+.heart-14 { top: 90%; right: 40%; animation-delay: -1s; }
+.heart-15 { top: 25%; left: 48%; animation-delay: -4s; }
+.heart-16 { top: 72%; left: 55%; animation-delay: -2s; }
+.heart-17 { top: 5%; left: 65%; animation-delay: -5s; }
+.heart-18 { top: 92%; right: 8%; animation-delay: -3s; }
+
+/* Nuove stelline */
+.sparkle-6  { top: 22%; left: 22%; animation-delay: -2s; }
+.sparkle-7  { top: 60%; left: 12%; animation-delay: -4s; }
+.sparkle-8  { top: 82%; left: 27%; animation-delay: -1s; }
+.sparkle-9  { top: 18%; right: 18%; animation-delay: -3s; }
+.sparkle-10 { top: 50%; right: 25%; animation-delay: -2s; }
+.sparkle-11 { bottom: 8%; right: 28%; animation-delay: -5s; }
+.sparkle-12 { top: 38%; left: 65%; animation-delay: -1s; }
+
+
+/* Decorazioni aggiuntive sul lato destro */
+.heart-19 {
+    top: 35%;
+    right: 38%;
+    animation-delay: -2s;
+}
+
+.heart-20 {
+    top: 48%;
+    right: 15%;
+    animation-delay: -4s;
+}
+
+.heart-21 {
+    top: 75%;
+    right: 12%;
+    animation-delay: -1s;
+}
+
+.heart-22 {
+    top: 15%;
+    right: 5%;
+    animation-delay: -5s;
+}
+
+.sparkle-13 {
+    top: 32%;
+    right: 8%;
+    animation-delay: -3s;
+}
+
+.sparkle-14 {
+    top: 68%;
+    right: 25%;
+    animation-delay: -1s;
+}
+
+.sparkle-15 {
+    bottom: 5%;
+    right: 15%;
+    animation-delay: -4s;
+}
+
+
+/* Animazione dei cuoricini */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+        opacity: 1;
+    }
+}
+
+
+
+/* Animazione delle stelline */
+
+@keyframes sparkling {
+    0%, 100% {
+        transform: scale(0.8);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: scale(1.25);
+        opacity: 0.9;
+    }
+}
+
+
+/* =====================================================
+   4. LAYOUT PRINCIPALE
+   Due colonne: fotografia a sinistra e login a destra.
+===================================================== */
+
+.login-container {
+    position: relative;
+    z-index: 1;
+
+    width: min(1200px, calc(100% - 60px));
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 65px;
+    padding: 40px 0;
+}
+
+
+/* =====================================================
+   5. SEZIONE FOTOGRAFIA
+===================================================== */
+
+.photo-section {
+    min-height: 650px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    animation: entrance 1.2s ease both;
+}
+
+
+/* Contenitore del pendente */
+
+.pendant {
+    position: relative;
+
+    width: 440px;
+    height: 565px;
+
+    display: flex;
+    justify-content: center;
+
+    transform-origin: 50% 0;
+
+    animation: swinging 6s ease-in-out 1.2s infinite;
+}
+
+
+/* Cordino */
+
+
+/* Cordino che collega il pendente al bordo superiore */
+
+.string {
+    position: absolute;
+
+    /* Parte dal bordo superiore della pagina */
+    top: -300px;
+    left: 50%;
+
+    width: 2px;
+    height: 415px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        to bottom,
+        #C58B91,
+        #E8BFC3
+    );
+}
+
+
+
+/* =====================================================
+   6. FIOCCO
+===================================================== */
+
+.bow {
+    position: absolute;
+
+    top: 105px;
+    left: 50%;
+
+    width: 75px;
+    height: 45px;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+}
+
+.bow-left,
+.bow-right {
+    position: absolute;
+
+    top: 3px;
+
+    width: 37px;
+    height: 27px;
+
+    background: linear-gradient(
+        145deg,
+        var(--antique-rose),
+        var(--cherry)
+    );
+
+    border: 2px solid var(--pink);
+
+    box-shadow: 0 3px 7px rgba(113,55,68,0.18);
+}
+
+.bow-left {
+    left: 0;
+
+    border-radius: 80% 15% 70% 20%;
+
+    transform: rotate(20deg);
+}
+
+.bow-right {
+    right: 0;
+
+    border-radius: 15% 80% 20% 70%;
+
+    transform: rotate(-20deg);
+}
+
+.bow-center {
+    position: absolute;
+
+    top: 17px;
+    left: 32px;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #8F1530;
+    border: 2px solid var(--pink);
+}
+
+
+/* =====================================================
+   7. CORNICE A CUORE
+===================================================== */
+
+
+/* Cornice decorativa a cuore */
+.heart-frame {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+
+    width: 570px;
+    height: 550px;
+
+    transform: translateX(-50%);
+
+    /* Ombra esterna per dare profondità */
+    
+    /* Bordo luminoso e ombra per dare profondità */
+    filter:
+        drop-shadow(0 0 1px rgba(255, 255, 255, 0.95))
+        drop-shadow(0 0 3px rgba(197, 139, 145, 0.85))
+        drop-shadow(0 5px 3px rgba(113, 55, 68, 0.25))
+        drop-shadow(0 18px 17px rgba(113, 55, 68, 0.22));
+
+}
+
+/* Sagoma applicata alla finestra fotografica e al segnaposto */
+
+.photo-window,
+.photo-placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    clip-path: polygon(
+        50% 94%,
+        43% 88%,
+        31% 77%,
+        18% 65%,
+        8% 53%,
+        3% 42%,
+        3% 30%,
+        8% 19%,
+        18% 11%,
+        29% 10%,
+        40% 15%,
+        50% 27%,
+        60% 15%,
+        71% 10%,
+        82% 11%,
+        92% 19%,
+        97% 30%,
+        97% 42%,
+        92% 53%,
+        82% 65%,
+        69% 77%,
+        57% 88%
+    );
+}
+
+/* Finestra che ritaglia la fotografia a cuore */
+.photo-window {
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* Fotografia: dimensioni e posizione indipendenti */
+#couple-photo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 5%;
+    object-fit: cover;
+    object-position: center;
+}
+/* Segnaposto fotografico */
+.photo-placeholder {
+    z-index: 1;
+}
+/* Segnaposto fotografico */
+
+.photo-placeholder {
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #FFFDFB,
+        #F9E9E8,
+        #E9B8BF
+    );
+
+    color: var(--burgundy);
+
+    text-align: center;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.photo-placeholder span {
+    color: var(--cherry);
+    font-size: 55px;
+}
+
+.photo-placeholder p {
+    line-height: 1.3;
+}
+
+
+/* Cuoricino sotto la fotografia */
+
+.bottom-heart {
+    position: absolute;
+
+    top: 565px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: var(--cherry);
+    font-size: 30px;
+}
+
+
+/* Didascalia sotto il pendente */
+
+.photo-caption {
+    margin-top: 15px;
+
+    color: #A76A77;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   8. ANIMAZIONI DEL PENDENTE
+===================================================== */
+
+/* Ingresso della sezione fotografica */
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        translate: 0 -55px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* Oscillazione delicata del cuore */
+
+@keyframes swinging {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(1.3deg);
+    }
+
+    75% {
+        transform: rotate(-1.3deg);
+    }
+}
+
+
+/* =====================================================
+   9. SEZIONE LOGIN
+===================================================== */
+
+.login-section {
+    display: flex;
+    justify-content: center;
+
+    animation: card-entrance 1s 0.3s ease both;
+}
+
+
+/* Scheda principale */
+
+.login-card {
+    width: min(100%, 455px);
+
+    padding: 50px 42px;
+
+    text-align: center;
+
+    background: rgba(255, 246, 240, 0.85);
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    border-radius: 190px 190px 28px 28px;
+
+    box-shadow: var(--shadow);
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* Ingresso della scheda */
+
+@keyframes card-entrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Decorazione sopra il titolo */
+
+.ornament {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+    color: var(--cherry);
+    font-size: 17px;
+}
+
+.ornament span {
+    width: 38px;
+    height: 1px;
+
+    background: var(--dusty-pink);
+}
+
+
+/* Testo introduttivo */
+
+.eyebrow {
+    margin-bottom: 10px;
+
+    color: var(--antique-rose);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* Titolo principale */
+
+h1 {
+    color: var(--burgundy);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 66px;
+    font-weight: 500;
+
+    line-height: 0.96;
+}
+
+h1 em {
+    color: var(--cherry);
+    font-weight: 600;
+}
+
+
+/* Descrizione */
+
+.description {
+    margin: 24px 0 30px;
+
+    color: #93616B;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   10. CAMPO PASSCODE
+===================================================== */
+
+#passcode-form label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--burgundy);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* Contenitore dell'input */
+
+.input-container {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 4px 14px;
+
+    background: var(--white);
+
+    border: 1px solid var(--dusty-pink);
+    border-radius: 50px;
+
+    transition: 0.25s;
+}
+
+
+/* Effetto quando si seleziona il campo */
+
+.input-container:focus-within {
+    border-color: var(--cherry);
+
+    box-shadow: 0 0 0 4px rgba(169,22,53,0.08);
+
+    transform: translateY(-2px);
+}
+
+
+/* Cuoricini ai lati del campo */
+
+.input-container span {
+    color: var(--antique-rose);
+    font-size: 13px;
+}
+
+
+/* Input numerico */
+
+#passcode {
+    width: 190px;
+
+    padding: 13px 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--cherry);
+
+    text-align: center;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+
+    letter-spacing: 7px;
+}
+
+#passcode::placeholder {
+    color: #D9A5AE;
+}
+
+
+/* Suggerimento sotto il campo */
+
+.hint {
+    margin: 10px 0 22px;
+
+    color: #B27C86;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+
+/* =====================================================
+   11. PULSANTE DI ACCESSO
+===================================================== */
+
+.enter-button {
+    width: 100%;
+
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 50px;
+
+    color: #FFF8F5;
+    background: var(--cherry);
+
+    box-shadow: 0 8px 18px rgba(169,22,53,0.2);
+
+    font-family: "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+
+/* Effetto hover */
+
+.enter-button:hover {
+    transform: translateY(-3px);
+
+    background: #8F102B;
+
+    box-shadow: 0 12px 22px rgba(169,22,53,0.27);
+}
+
+
+/* Effetto al clic */
+
+.enter-button:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
+
+/* Messaggio di feedback */
+
+#feedback {
+    min-height: 22px;
+
+    margin-top: 13px;
+
+    color: var(--cherry);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#feedback.success {
+    color: #64836A;
+}
+
+
+/* =====================================================
+   12. FOOTER DELLA SCHEDA
+===================================================== */
+
+.card-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-top: 25px;
+
+    color: #B27C86;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.footer-heart {
+    color: var(--cherry);
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   13. RESPONSIVE DESIGN
+   Adattamento per tablet e smartphone.
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .login-container {
+        width: min(620px, calc(100% - 36px));
+
+        grid-template-columns: 1fr;
+
+        gap: 5px;
+
+        padding: 20px 0 45px;
+    }
+
+    .photo-section {
+        min-height: 460px;
+    }
+
+    .pendant {
+    position: relative;
+        /* Aumentiamo lo spazio occupato dal pendente */
+        width: 540px;
+        height: 650px;
+
+        display: flex;
+        justify-content: center;
+
+        transform-origin: 50% 0;
+
+        animation: swinging 6s ease-in-out 1.2s infinite;
+    }
+
+    .photo-caption {
+        margin-top: -10px;
+    }
+
+    .login-card {
+        border-radius: 100px 100px 25px 25px;
+
+        padding: 38px 30px;
+    }
+}
+
+
+/* Smartphone */
+
+@media (max-width: 480px) {
+
+    .login-container {
+        width: calc(100% - 24px);
+    }
+
+    .photo-section {
+        min-height: 390px;
+    }
+
+    .pendant {
+        transform: scale(0.67);
+
+        margin-top: -55px;
+        margin-bottom: -95px;
+    }
+
+    .login-card {
+        padding: 34px 22px;
+    }
+
+    h1 {
+        font-size: 52px;
+    }
+}
+
+
+/* =====================================================
+   14. ACCESSIBILITÀ
+   Riduce le animazioni per chi lo preferisce.
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================
+   SCHERMATA DELLA DOMANDA
+=========================================== */
+
+.question-screen {
+    min-height: 100vh;
+    padding: 45px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: entrance 0.8s ease both;
+}
+
+.question-screen[hidden],
+.question-screen [hidden] {
+    display: none;
+}
+
+.question-card,
+.sad-card {
+    width: min(100%, 620px);
+    padding: 45px 35px;
+    border-radius: 35px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+/* Meme della schermata della domanda */
+.question-meme {
+    display: block;
+
+    width: min(100%, 370px);
+    height: 260px;
+
+    object-fit: contain;
+
+    margin: 0 auto 20px;
+}
+
+
+.question-card h1 {
+    color: var(--cherry);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 12px;
+}
+
+.question-card p {
+    color: var(--burgundy);
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+}
+
+.question-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.yes-button,
+.no-button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-family: "Nunito", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yes-button {
+    background: var(--cherry);
+    color: white;
+}
+
+.no-button {
+    background: var(--pink);
+    color: var(--burgundy);
+}
+
+.yes-button:hover,
+.no-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(113, 55, 68, 0.15);
+}
+
+/* SCHERMATA DEL RIFIUTO */
+
+.sad-card h2 {
+    color: var(--cherry);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+}
+
+/* Immagine dell'animaletto triste */
+.sad-meme {
+    display: block;
+
+    width: min(100%, 370px);
+    height: 260px;
+
+    object-fit: contain;
+
+    margin: 0 auto 25px;
+}
+
+
+@media (max-width: 500px) {
+    .question-card,
+    .sad-card {
+        padding: 35px 20px;
+    }
+
+    .question-buttons {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   HOMEPAGE
+=========================================== */
+
+.home-screen {
+    min-height: 100vh;
+    padding: 65px 30px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: entrance 0.9s ease both;
+}
+
+.home-screen[hidden] {
+    display: none;
+}
+
+/* TITOLO */
+
+.home-header {
+    max-width: 720px;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.home-decoration {
+    display: block;
+    color: var(--cherry);
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.home-eyebrow {
+    color: var(--antique-rose);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.home-header h1 {
+    color: var(--cherry);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.home-intro {
+    color: var(--burgundy);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.home-divider {
+    display: block;
+    color: var(--antique-rose);
+    letter-spacing: 8px;
+    margin-top: 25px;
+    font-size: 1.2rem;
+}
+
+
+/* TRE CARTE */
+
+
+
+.home-options {
+    width: min(1120px, 100%);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+.home-card {
+    position: relative;
+    min-height: 310px;
+    padding: 35px 27px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+
+    background: var(--white);
+    border: 1px solid rgba(214, 107, 126, 0.25);
+    border-radius: 25px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.home-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 25px 45px rgba(113, 55, 68, 0.18);
+    border-color: var(--antique-rose);
+}
+
+.card-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--pink);
+    color: var(--cherry);
+
+    border-radius: 50%;
+    font-size: 2rem;
+    margin-bottom: 22px;
+}
+
+.home-card h2 {
+    color: var(--cherry);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.home-card p {
+    color: var(--burgundy);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 260px;
+    margin-bottom: 22px;
+}
+
+.card-link {
+    color: var(--antique-rose);
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+
+/* FOOTER */
+
+.home-footer {
+    text-align: center;
+    margin-top: 55px;
+    color: var(--burgundy);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.15rem;
+}
+
+.home-footer span {
+    display: block;
+    margin-top: 9px;
+    color: var(--antique-rose);
+    font-family: "Nunito", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+}
+
+
+/* RESPONSIVE */
+
+
+@media (max-width: 850px) {
+
+    .home-options {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .home-card {
+        min-height: 260px;
+        padding: 25px 12px;
+    }
+
+    .home-header {
+        margin-bottom: 35px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .home-screen {
+        padding: 45px 18px 30px;
+    }
+
+    .home-header h1 {
+        font-size: 2.8rem;
+    }
+
+    .home-intro {
+        font-size: 0.95rem;
+    }
+
+}
+/* Nasconde correttamente le schermate */
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   PAGINA DELLA LETTERA
+=========================================== */
+
+.letter-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #fff8f4, transparent 70%),
+        linear-gradient(135deg, #f8e5e8, #f4d5dc);
+
+    padding: 65px 20px;
+    font-family: "Nunito", sans-serif;
+}
+
+
+/* CONTENITORE */
+
+.letter-container {
+    width: min(850px, 100%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* DECORAZIONE */
+
+.letter-decoration {
+    color: var(--cherry);
+    font-size: 45px;
+    margin-bottom: 15px;
+    animation: entrance 1s ease both;
+}
+
+
+/* FOGLIO */
+
+.letter-paper {
+    position: relative;
+    width: 100%;
+    padding: 75px 85px 90px;
+
+    background:
+        linear-gradient(
+            rgba(255, 252, 240, 0.96),
+            rgba(255, 248, 231, 0.98)
+        );
+
+    border: 1px solid #e8d8bd;
+    box-shadow:
+        0 15px 40px rgba(113, 55, 68, 0.14),
+        inset 0 0 35px rgba(190, 160, 115, 0.08);
+
+    animation: letterAppear 1s ease both;
+}
+
+
+/* INTESTAZIONE */
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.letter-date {
+    color: #a77c70;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.letter-header h1 {
+    color: var(--cherry);
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(3rem, 7vw, 4.5rem);
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.letter-divider {
+    color: var(--antique-rose);
+    font-size: 1rem;
+    letter-spacing: 4px;
+}
+
+
+/* CONTENUTO */
+
+.letter-content {
+    color: #67434a;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.35rem;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.letter-content p {
+    margin-bottom: 24px;
+}
+
+.letter-greeting {
+    font-size: 1.7rem;
+    font-style: italic;
+    color: var(--cherry);
+}
+
+
+/* FIRMA */
+
+.letter-signature {
+    margin-top: 55px;
+    text-align: right;
+    color: #67434a;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.3rem;
+}
+
+.letter-signature span {
+    display: block;
+    margin-top: 10px;
+    color: var(--cherry);
+    font-family: "Great Vibes", cursive;
+    font-size: 2.5rem;
+}
+
+
+/* SIGILLO */
+
+.letter-seal {
+    position: absolute;
+    bottom: -27px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--cherry);
+    color: #fff1ed;
+
+    font-size: 1.5rem;
+
+    box-shadow: 0 5px 12px rgba(113, 55, 68, 0.25);
+}
+
+
+/* PULSANTE RITORNO */
+
+.letter-back {
+    display: inline-block;
+    margin-top: 65px;
+
+    color: var(--burgundy);
+    text-decoration: none;
+    font-weight: 700;
+
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.letter-back:hover {
+    color: var(--cherry);
+    transform: translateY(-3px);
+}
+
+
+/* ANIMAZIONE */
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .letter-page {
+        padding: 35px 15px 55px;
+    }
+
+    .letter-paper {
+        padding: 50px 28px 65px;
+    }
+
+    .letter-content {
+        font-size: 1.2rem;
+    }
+
+    .letter-signature {
+        margin-top: 35px;
+    }
+
+}
+
+/* ==========================================
+   GALLERIA - I NOSTRI RICORDI
+=========================================== */
+
+.gallery-page {
+    min-height: 100vh;
+    padding: 60px 25px;
+    background:
+        radial-gradient(ellipse at top, #fff8f4, transparent 70%),
+        linear-gradient(135deg, #f8e5e8, #f4d5dc);
+}
+
+.gallery-container {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+/* INTESTAZIONE */
+
+.gallery-header {
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.gallery-heart {
+    display: block;
+    color: var(--cherry);
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.gallery-eyebrow {
+    color: var(--antique-rose);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.gallery-header h1 {
+    color: var(--cherry);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.gallery-intro {
+    color: var(--burgundy);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 530px;
+    margin: 0 auto;
+}
+
+.gallery-divider {
+    color: var(--antique-rose);
+    letter-spacing: 8px;
+    margin-top: 25px;
+}
+
+/* GRIGLIA CENTRATA - DUE FOTO PER RIGA */
+
+.photo-grid {
+    display: grid;
+
+    /* Due colonne di uguale dimensione */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    /* Limita la larghezza complessiva dell'album */
+    width: min(850px, 100%);
+    margin: 0 auto;
+
+    /* Spazio tra le fotografie */
+    column-gap: 55px;
+    row-gap: 45px;
+
+    justify-items: center;
+    align-items: start;
+}
+
+
+.memory-card {
+    min-width: 0;
+    padding: 13px 13px 18px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    border-radius: 5px;
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.memory-card:nth-child(even) {
+    transform: rotate(1.3deg);
+}
+
+.memory-card:hover {
+    transform: translateY(-7px) rotate(0deg);
+    box-shadow: 0 25px 40px rgba(113, 55, 68, 0.2);
+}
+
+
+/* AREA FOTOGRAFICA */
+
+.memory-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: var(--pink);
+    cursor: zoom-in;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.memory-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.memory-photo:hover img {
+    transform: scale(1.05);
+}
+
+.photo-number {
+    position: absolute;
+    bottom: 9px;
+    right: 10px;
+    color: white;
+    background: rgba(113, 55, 68, 0.75);
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+}
+
+
+/* DIDASCALIE */
+
+.memory-card figcaption {
+    padding-top: 15px;
+    color: var(--burgundy);
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 1.25rem;
+}
+
+/* ==========================================
+   PULSANTE RITORNO ALLA HOMEPAGE
+=========================================== */
+
+.gallery-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 40px;
+    padding: 14px 25px;
+
+    background: var(--white);
+    border: 1px solid rgba(214, 107, 126, 0.35);
+    border-radius: 40px;
+
+    color: var(--burgundy);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 700;
+
+    box-shadow: 0 7px 20px rgba(113, 55, 68, 0.09);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.gallery-back:hover {
+    transform: translateY(-4px);
+    background: var(--pink);
+    box-shadow: 0 12px 25px rgba(113, 55, 68, 0.15);
+}
+
+.back-heart {
+    color: var(--cherry);
+    font-size: 1.25rem;
+}
+
+.back-arrow {
+    color: var(--antique-rose);
+    transition: transform 0.25s ease;
+}
+
+.gallery-back:hover .back-arrow {
+    transform: translateX(-4px);
+}
+
+
+
+/* ==========================================
+   LIGHTBOX - FOTO INGRANDITA
+=========================================== */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 65px 70px;
+    background: rgba(40, 20, 27, 0.94);
+}
+
+.lightbox[hidden] {
+    display: none !important;
+}
+
+.lightbox img {
+    max-width: min(75vw, 950px);
+    max-height: 78vh;
+    object-fit: contain;
+    border: 8px solid var(--white);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+.lightbox-close,
+.lightbox-arrow {
+    border: none;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 2.8rem;
+}
+
+.lightbox-arrow {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 3.5rem;
+    padding: 10px;
+    transition: color 0.2s ease;
+}
+
+.lightbox-arrow:hover,
+.lightbox-close:hover {
+    color: var(--dusty-pink);
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+    color: white;
+    font-size: 0.9rem;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lightbox {
+        padding: 65px 15px;
+        gap: 5px;
+    }
+
+    .lightbox img {
+        max-width: 75vw;
+    }
+}
+
+@media (max-width: 520px) {
+    .gallery-page {
+        padding: 40px 18px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+        margin: 0 auto;
+        gap: 28px;
+    }
+
+    .gallery-header {
+        margin-bottom: 35px;
+    }
+
+    .gallery-ending {
+        font-size: 1.3rem;
+        margin-top: 45px;
+    }
+
+    .lightbox-arrow {
+        font-size: 2.5rem;
+    }
+}
+
+/* =========================================
+   PAGINA DEL REGALO
+========================================= */
+
+.gift-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(255, 252, 250, 0.9), transparent 55%),
+        linear-gradient(135deg, #f6dde2, #f9e9e3);
+    color: var(--burgundy);
+    font-family: 'Nunito', sans-serif;
+}
+
+/* Contenitore principale */
+
+.gift-container {
+    position: relative;
+    z-index: 1;
+    width: min(1000px, 90%);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 65px 20px 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Intestazione */
+
+.gift-header {
+    margin-bottom: 35px;
+    animation: giftFadeIn 1s ease both;
+}
+
+.gift-eyebrow {
+    color: var(--antique-rose);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.gift-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: var(--cherry);
+    margin-bottom: 10px;
+}
+
+.gift-header p:last-child {
+    color: var(--burgundy);
+    font-size: 1rem;
+}
+
+/* Area della confezione */
+
+.gift-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 0 25px;
+}
+
+/* Confezione */
+
+.gift-box {
+    position: relative;
+    width: 240px;
+    height: 210px;
+    margin-top: 45px;
+    cursor: pointer;
+    animation: giftFloat 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.gift-box:hover {
+    transform: scale(1.04);
+}
+
+/* Corpo del regalo */
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 220px;
+    height: 145px;
+    background: linear-gradient(135deg, #9e1836, #70142c);
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: 0 18px 30px rgba(113, 55, 68, 0.22);
+    overflow: hidden;
+}
+
+/* Nastri */
+
+.gift-ribbon-vertical {
+    position: absolute;
+    left: 91px;
+    top: 0;
+    width: 38px;
+    height: 100%;
+    background: linear-gradient(90deg, #e8b8a9, #f9d9c9, #dca18e);
+}
+
+.gift-ribbon-horizontal {
+    position: absolute;
+    left: 0;
+    top: 55px;
+    width: 100%;
+    height: 30px;
+    background: linear-gradient(180deg, #e8b8a9, #f9d9c9, #dca18e);
+}
+
+.gift-heart {
+    position: absolute;
+    bottom: 12px;
+    right: 15px;
+    color: #f9d9c9;
+    font-size: 1.6rem;
+}
+
+/* Coperchio */
+
+.gift-lid {
+    position: absolute;
+    z-index: 2;
+    top: 35px;
+    left: 0;
+    width: 240px;
+    height: 48px;
+    background: linear-gradient(135deg, #b52747, #86152f);
+    border-radius: 7px;
+    box-shadow: 0 7px 12px rgba(113, 55, 68, 0.2);
+}
+
+/* Nastro sul coperchio */
+
+.gift-lid-ribbon {
+    position: absolute;
+    left: 101px;
+    top: 0;
+    width: 38px;
+    height: 100%;
+    background: linear-gradient(90deg, #e8b8a9, #f9d9c9, #dca18e);
+}
+
+/* Fiocco */
+
+.gift-bow {
+    position: absolute;
+    left: 50%;
+    top: -43px;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 55px;
+}
+
+.bow-loop {
+    position: absolute;
+    top: 5px;
+    width: 48px;
+    height: 35px;
+    border: 10px solid #e8b8a9;
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: inset 0 0 5px rgba(113, 55, 68, 0.15);
+}
+
+.bow-left {
+    left: 5px;
+    transform: rotate(25deg);
+}
+
+.bow-right {
+    right: 5px;
+    transform: rotate(-25deg);
+}
+
+.bow-knot {
+    position: absolute;
+    z-index: 2;
+    left: 45px;
+    top: 17px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #d99b8b;
+    box-shadow: 0 2px 5px rgba(113, 55, 68, 0.2);
+}
+
+/* Istruzioni */
+
+.gift-instruction {
+    margin-top: 65px;
+    color: var(--burgundy);
+    font-size: 1rem;
+    font-weight: 700;
+    animation: giftPulse 2s ease-in-out infinite;
+}
+
+/* Decorazioni di sfondo */
+
+.gift-page .decorations span {
+    color: rgba(169, 22, 53, 0.2);
+}
+
+/* Sorpresa */
+
+.gift-surprise {
+    position: relative;
+    width: 100%;
+    margin: 35px auto;
+    padding: 35px 20px;
+    background: rgba(255, 252, 250, 0.75);
+    border: 1px solid rgba(214, 107, 126, 0.3);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    animation: giftFadeIn 1s ease both;
+}
+
+.gift-surprise h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cherry);
+    font-size: 2.2rem;
+}
+
+.gift-teddy {
+    margin: 25px auto;
+    color: var(--burgundy);
+    font-family: monospace;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    line-height: 1.6;
+    white-space: pre;
+}
+
+.gift-message {
+    color: var(--antique-rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+/* Ritorno alla homepage */
+
+.gift-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: auto;
+    padding: 14px 25px;
+    background: var(--white);
+    border: 1px solid rgba(214, 107, 126, 0.35);
+    border-radius: 40px;
+    color: var(--burgundy);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 700;
+    box-shadow: 0 7px 20px rgba(113, 55, 68, 0.09);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gift-back:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(113, 55, 68, 0.15);
+    background: var(--pink);
+}
+
+.gift-back span {
+    color: var(--cherry);
+    font-size: 1.2rem;
+}
+
+/* Animazioni */
+
+@keyframes giftFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes giftPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes giftFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adattamento smartphone */
+
+@media (max-width: 520px) {
+    .gift-container {
+        padding-top: 45px;
+    }
+
+    .gift-box {
+        transform: scale(0.85);
+    }
+
+    .gift-box:hover {
+        transform: scale(0.9);
+    }
+
+    .gift-instruction {
+        margin-top: 45px;
+    }
+
+    .gift-surprise {
+        padding: 25px 12px;
+    }
+}
+
+/* =========================================
+   APERTURA DEL REGALO
+========================================= */
+
+/* Il fiocco si comporta come un pulsante */
+.gift-bow {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 3;
+    transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+/* Transizione del coperchio */
+.gift-lid {
+    transform-origin: 20% 100%;
+    transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Stato della confezione aperta */
+.gift-box.opened {
+    animation: none;
+    cursor: default;
+}
+
+.gift-box.opened .gift-lid {
+    transform: translate(15px, -110px) rotate(18deg);
+}
+
+/* Il fiocco scompare durante l'apertura */
+.gift-box.opened .gift-bow {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.2) rotate(25deg);
+    pointer-events: none;
+}
+
+/* La sorpresa appare con un ingresso morbido */
+.gift-surprise:not([hidden]) {
+    display: block;
+    animation: giftReveal 1.2s ease both;
+}
+
+@keyframes giftReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Contenitore dei coriandoli */
+.confetti-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: 25px;
+}
+
+/* Singoli coriandoli */
+.confetti {
+    position: absolute;
+    top: -15px;
+    width: 9px;
+    height: 15px;
+    border-radius: 2px;
+    animation: confettiFall 3s ease-in forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(500px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Su schermi piccoli il coperchio si solleva meno */
+@media (max-width: 520px) {
+    .gift-box.opened .gift-lid {
+        transform: translate(10px, -90px) rotate(15deg);
+    }
+}
+
+/* =========================================
+   LETTORE MUSICALE
+========================================= */
+
+.music-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: var(--pink);
+}
+
+.music-button:disabled {
+    opacity: 0.8;
+    cursor: default;
+}
+
+.music-icon {
+    color: var(--cherry);
+    font-size: 1.25rem;
+}
+
+@keyframes musicNote {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-3px) rotate(12deg); }
+}
+
+/* Spostiamo la frase sotto il cuoricino */
+.photo-caption {
+    position: relative;
+    z-index: 2;
+    transform: translateY(35px);
+}
+/* Effetto carta leggermente irregolare */
+.letter-paper {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* Foglio con bordi irregolari */
+.letter-paper::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 15%,
+            rgba(255, 255, 255, 0.8),
+            transparent 55%
+        ),
+        #fff8ee;
+
+    clip-path: polygon(
+        1% 1%, 12% 0.5%, 25% 1.2%, 40% 0.4%,
+        58% 1%, 75% 0.3%, 99% 1.5%,
+        99.3% 15%, 98.7% 32%, 99.5% 50%,
+        98.8% 68%, 99.4% 85%, 98.5% 99%,
+        80% 98.7%, 62% 99.5%, 43% 98.8%,
+        25% 99.4%, 1% 98.5%,
+        0.5% 80%, 1.2% 60%, 0.4% 40%,
+        1.2% 20%
+    );
+
+    filter: drop-shadow(0 8px 12px rgba(113, 55, 68, 0.12));
+}
+/* Maggiore distanza tra fotografie e frase conclusiva */
+.gallery-ending {
+    margin-top: 85px;
+}
+/* Elimina completamente i vecchi bordi della lettera */
+.letter-paper {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* =========================================
+   TRANSIZIONI GENERALI DEL SITO
+========================================= */
+
+/* Scorrimento più morbido */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Transizioni dei pulsanti e collegamenti */
+a, button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Ingresso morbido delle pagine */
+.letter-page .letter-container,
+.gallery-page .gallery-container,
+.gift-page .gift-container {
+    animation: pageEntrance 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes pageEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animazione delicata delle fotografie */
+.memory-card {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(113, 55, 68, 0.14);
+}
+
+/* Ingresso morbido dei contenuti della homepage */
+.home-screen:not([hidden]) {
+    animation: pageEntrance 0.8s ease both;
+}
+
+/* Rispettiamo chi preferisce animazioni ridotte */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .letter-page .letter-container,
+    .gallery-page .gallery-container,
+    .gift-page .gift-container,
+    .home-screen:not([hidden]) {
+        animation: none;
+    }
+
+    .memory-card {
+        transition: none;
+    }
+}
+
+/* =========================================
+   DECORAZIONI ROMANTICHE DI SFONDO
+========================================= */
+
+.decorations {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.decorations span {
+    position: absolute;
+    display: block;
+    color: rgba(169, 22, 53, 0.17);
+    font-size: 23px;
+    animation: decorationFloat 7s ease-in-out infinite;
+    user-select: none;
+}
+
+/* Distribuzione delle decorazioni */
+
+
+/* =========================================
+   DISTRIBUZIONE EQUILIBRATA DELLE DECORAZIONI
+========================================= */
+
+/* Lato sinistro */
+.decorations span:nth-child(1) {
+    top: 10%;
+    left: 5%;
+    font-size: 27px;
+}
+
+.decorations span:nth-child(2) {
+    top: 28%;
+    left: 12%;
+    animation-delay: 1s;
+}
+
+.decorations span:nth-child(3) {
+    top: 48%;
+    left: 3%;
+    font-size: 19px;
+    animation-delay: 2s;
+}
+
+.decorations span:nth-child(4) {
+    top: 68%;
+    left: 10%;
+    font-size: 29px;
+    animation-delay: 0.5s;
+}
+
+.decorations span:nth-child(5) {
+    top: 88%;
+    left: 18%;
+    animation-delay: 1.5s;
+}
+
+.decorations span:nth-child(6) {
+    top: 18%;
+    left: 25%;
+    font-size: 17px;
+    animation-delay: 2.5s;
+}
+
+.decorations span:nth-child(7) {
+    top: 78%;
+    left: 30%;
+    font-size: 25px;
+    animation-delay: 3s;
+}
+
+/* Lato destro: zona del passcode */
+.decorations span:nth-child(8) {
+    top: 8%;
+    right: 6%;
+    animation-delay: 1.2s;
+}
+
+.decorations span:nth-child(9) {
+    top: 25%;
+    right: 4%;
+    animation-delay: 2.2s;
+}
+
+.decorations span:nth-child(10) {
+    top: 43%;
+    right: 10%;
+    font-size: 20px;
+    animation-delay: 0.8s;
+}
+
+.decorations span:nth-child(11) {
+    top: 62%;
+    right: 3%;
+    animation-delay: 3.5s;
+}
+
+.decorations span:nth-child(12) {
+    top: 82%;
+    right: 8%;
+    font-size: 28px;
+    animation-delay: 1.8s;
+}
+
+.decorations span:nth-child(13) {
+    top: 35%;
+    right: 24%;
+    animation-delay: 2.8s;
+}
+
+.decorations span:nth-child(14) {
+    top: 92%;
+    right: 25%;
+    font-size: 26px;
+    animation-delay: 1.4s;
+}
+
+/* Movimento leggero e continuo */
+
+@keyframes decorationFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+        opacity: 0.45;
+    }
+
+    50% {
+        transform: translateY(-13px) rotate(8deg);
+        opacity: 0.85;
+    }
+}
+
+/* Su smartphone riduciamo leggermente la presenza */
+
+@media (max-width: 520px) {
+    .decorations span {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .decorations span {
+        animation: none;
+    }
+}
+
+/* =========================================
+   ATMOSFERA TERMINAL DELLA SORPRESA
+========================================= */
+
+.gift-page {
+    background:
+        radial-gradient(ellipse at 50% 40%, #111a31 0%, #050711 60%, #000 100%);
+    color: #f5eaff;
+}
+
+.gift-page .gift-header h1 {
+    color: #e8c4ed;
+}
+
+.gift-page .gift-header p:last-child,
+.gift-page .gift-instruction {
+    color: #b8d5ff;
+}
+
+.gift-page .decorations span {
+    color: rgba(131, 186, 255, 0.3);
+}
+
+.gift-page .gift-surprise {
+    background: rgba(2, 4, 12, 0.94);
+    border: 1px solid rgba(131, 186, 255, 0.3);
+    box-shadow: 0 0 35px rgba(65, 110, 220, 0.12);
+}
+
+.gift-page .gift-surprise h2 {
+    color: #e6c6ff;
+}
+
+.gift-page .gift-message {
+    color: #ff9fc8;
+}
+
+/* Area dell'orsetto */
+
+.ascii-bear-wrap {
+    position: relative;
+    width: 100%;
+    margin: 25px auto;
+    padding: 25px 5px;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    background: #020309;
+    border-radius: 12px;
+    box-shadow: inset 0 0 35px rgba(70, 100, 180, 0.12);
+}
+
+/* Disegno a caratteri */
+
+.ascii-bear {
+    margin: 0;
+    display: inline-block;
+    text-align: left;
+    white-space: pre;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: clamp(5px, 1vw, 10px);
+    line-height: 1.05;
+    letter-spacing: 0;
+}
+
+.ascii-bear span {
+    text-shadow: 0 0 5px currentColor;
+}
+
+/* Linee orizzontali stile monitor CRT */
+
+.ascii-bear-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.2) 3px,
+        transparent 4px
+    );
+}
+
+/* Dimensioni per smartphone */
+
+@media (max-width: 520px) {
+    .ascii-bear-wrap {
+        justify-content: flex-start;
+        padding: 20px 10px;
+    }
+
+    .ascii-bear {
+        font-size: 6px;
+    }
+}
+
+/* ==========================================
+   REGALO ASCII - NUOVA SCENA
+   ========================================== */
+
+/* Area centrale del regalo */
+.gift-page .gift-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Pulsante che contiene il Canvas */
+.gift-ascii-button {
+    display: block;
+    width: min(96vw, 1100px);
+    padding: 0;
+    margin: 0 auto;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Effetto leggero al passaggio del mouse */
+.gift-ascii-button:not(:disabled):hover {
+    transform: scale(1.015);
+    filter: drop-shadow(0 0 15px rgba(255, 110, 180, 0.2));
+}
+
+/* Animazione del Canvas */
+.gift-ascii-button canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1000 / 700;
+}
+
+/* Quando l'animazione è partita, niente effetto clic */
+.gift-ascii-button:disabled {
+    cursor: default;
+}
+
+/* Dedica sotto la scena */
+.gift-page .gift-message:not([hidden]) {
+    display: block;
+    margin: 12px auto 25px;
+    text-align: center;
+    color: #ff9fc8;
+    font-size: 1.3rem;
+}
+
+/* ==========================================
+   ALLINEAMENTO TESTI PAGINA REGALO
+   ========================================== */
+
+/* Intestazione */
+.gift-page .gift-header {
+    width: 100%;
+    text-align: center;
+    align-items: center;
+}
+
+/* Testo sopra il regalo */
+.gift-page .gift-header p,
+.gift-page .gift-header h1 {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Istruzione sotto il regalo */
+.gift-page .gift-instruction {
+    width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Dedica personale */
+.gift-page .gift-message {
+    width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+/* Centratura definitiva del regalo ASCII */
+.gift-page .gift-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gift-page .gift-ascii-button {
+    position: static;
+    display: block;
+    width: min(96vw, 1100px);
+    max-width: 100%;
+    margin: 0 auto;
+    transform: none;
+}
+
+.gift-page .gift-ascii-button:not(:disabled):hover {
+    transform: scale(1.015);
+}
+
+/* ==========================================
+   LA NOSTRA COLONNA SONORA
+   ========================================== */
+/* Titolo della sezione */
+.music-title {
+    margin-bottom: 16px;
+    color: #a64d69;
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+.music-title span {
+    color: #d7839f;
+    margin-left: 4px;
+}
+/* Icona musicale */
+.music-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f0d6df;
+    border-radius: 50%;
+
+    color: #a64d69;
+    font-size: 1.7rem;
+}
+
+/* Informazioni sulla canzone */
+.music-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    gap: 3px;
+}
+
+.music-name {
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: bold;
+}
+
+.music-artist {
+    color: #a77a89;
+    font-size: 0.85rem;
+}
+
+/* Pulsante di riproduzione */
+.music-play {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #a64d69;
+    color: white;
+    border-radius: 50%;
+
+    font-size: 0.85rem;
+}
+
+/* Piccola dedica */
+.music-caption {
+    margin-top: 12px;
+    color: #ad8492;
+    font-family: Georgia, serif;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* ==========================================
+   LA NOSTRA COLONNA SONORA
+========================================== */
+
+.music-section {
+    width: min(90%, 340px);
+    margin: 45px auto 0;
+
+    position: static;
+    left: auto;
+    transform: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+/* Titolo */
+.music-title {
+    margin-bottom: 15px;
+    color: #a64d69;
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    font-style: italic;
+}
+
+/* Cornice del lettore Spotify */
+
+.spotify-frame {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+
+    padding: 5px;
+    box-sizing: border-box;
+
+    background: #fff8f5;
+    border: 1px solid #e8c6d0;
+    border-radius: 17px;
+
+    box-shadow: 0 5px 18px rgba(120, 55, 75, 0.09);
+    overflow: hidden;
+}
+
+
+/* Lettore Spotify */
+.spotify-frame iframe {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+}
+
+/* Dedica */
+.music-caption {
+    margin-top: 12px;
+    color: #ad8492;
+    font-family: Georgia, serif;
+    font-size: 0.82rem;
+    font-style: italic;
+}
+
+/* =====================================================
+   CORNICE DECORATIVA A CUORE
+   Doppio bordo con effetto perlato e rilievo
+===================================================== */
+
+/* Impedisce agli elementi decorativi di interferire
+   con la fotografia e con i clic */
+
+/* =====================================================
+   CORNICE DECORATIVA A CUORE
+   Bordi ritagliati senza coprire la fotografia
+===================================================== */
+
+.heart-border {
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
+
+    /* La sagoma esterna del cuore */
+    clip-path: polygon(
+        50% 94%, 43% 88%, 31% 77%, 18% 65%, 8% 53%, 3% 42%,
+        3% 30%, 8% 19%, 18% 11%, 29% 10%, 40% 15%, 50% 27%,
+        60% 15%, 71% 10%, 82% 11%, 92% 19%, 97% 30%, 97% 42%,
+        92% 53%, 82% 65%, 69% 77%, 57% 88%
+    );
+
+    /* Nasconde il centro, lasciando visibile solo il bordo */
+    -webkit-mask: radial-gradient(
+        ellipse at center,
+        transparent 0 78%,
+        black 79% 100%
+    );
+
+    mask: radial-gradient(
+        ellipse at center,
+        transparent 0 78%,
+        black 79% 100%
+    );
+}
+
+/* Bordo esterno rosa antico */
+.heart-border-outer {
+    z-index: 3;
+    background: linear-gradient(
+        135deg,
+        #fff3e8,
+        #c58b91 30%,
+        #f8dce0 55%,
+        #a96b75 80%,
+        #fbe9dc
+    );
+
+    filter: drop-shadow(0 3px 3px rgba(105, 48, 62, 0.35));
+}
+
+/* Bordo interno dorato */
+.heart-border-inner {
+    inset: 3px;
+    z-index: 4;
+
+    background: linear-gradient(
+        120deg,
+        #fff9e9,
+        #d6b77c,
+        #fff0c9,
+        #b99559,
+        #fff8e8
+    );
+
+    filter: drop-shadow(0 1px 2px rgba(120, 83, 39, 0.35));
+}
+
+/* =====================================================
+   ORNAMENTI VINTAGE DORATI
+===================================================== */
+
+.heart-ornament {
+    position: absolute;
+    z-index: 5;
+
+    color: #c49a58;
+    font-family: Georgia, serif;
+    font-size: 23px;
+
+    text-shadow:
+        0 1px 1px rgba(255, 255, 255, 0.9),
+        0 2px 3px rgba(120, 83, 39, 0.35);
+
+    pointer-events: none;
+}
+
+/* Decorazione superiore */
+.ornament-top {
+    top: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 19px;
+}
+
+/* Decorazione laterale sinistra */
+.ornament-left {
+    top: 47%;
+    left: 15px;
+}
+
+/* Decorazione laterale destra */
+.ornament-right {
+    top: 47%;
+    right: 15px;
+}
+
+/* Decorazione inferiore */
+.ornament-bottom {
+    bottom: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 17px;
+}
+
+/* =====================================================
+   PAGINA MUSICA - LA NOSTRA CANZONE
+===================================================== */
+
+/* Sfondo generale */
+.music-page {
+    min-height: 100vh;
+    padding: 60px 20px;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(246, 221, 226, 0.8), transparent 35%),
+        linear-gradient(135deg, var(--cream), #F8E8E8);
+    font-family: 'Nunito', sans-serif;
+    color: var(--cherry);
+}
+
+/* Contenitore principale */
+.music-container {
+    width: min(850px, 100%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+}
+
+/* Intestazione */
+.music-header {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.music-eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #A66B77;
+    margin-bottom: 12px;
+}
+
+.music-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    line-height: 0.95;
+    font-weight: 500;
+    color: var(--cherry);
+}
+
+.music-header h1 em {
+    color: #C47D8C;
+}
+
+/* Copertina */
+.music-cover {
+    width: min(100%, 620px);
+    position: relative;
+    padding: 12px;
+    background: #FFFDF9;
+    border-radius: 8px;
+    box-shadow:
+        0 15px 40px rgba(113, 55, 68, 0.18),
+        0 3px 8px rgba(113, 55, 68, 0.08);
+    transform: rotate(-1deg);
+    transition: transform 0.4s ease;
+}
+
+.music-cover:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.music-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.cover-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 8px 3px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #A66B77;
+}
+
+/* Informazioni canzone */
+.song-info {
+    text-align: center;
+}
+
+.song-label {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    color: #A66B77;
+}
+
+.song-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    margin: 2px 0 0;
+}
+
+.song-artist {
+    font-size: 1rem;
+    color: #96717A;
+}
+
+.song-divider {
+    margin-top: 15px;
+    color: #C58B91;
+    letter-spacing: 8px;
+}
+
+/* Lettore musicale */
+.music-player {
+    width: min(100%, 620px);
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(214, 107, 126, 0.22);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.music-player h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.spotify-placeholder {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #D6A0A8;
+    border-radius: 14px;
+    color: #A66B77;
+    font-size: 0.9rem;
+}
+
+/* Dedica personale */
+.music-dedication {
+    position: relative;
+    width: min(100%, 620px);
+    padding: 40px 45px;
+    text-align: center;
+    background: #FFF9F2;
+    border: 1px solid rgba(197, 139, 145, 0.45);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(113, 55, 68, 0.10);
+}
+
+.dedication-heart {
+    font-size: 2rem;
+    color: #C47D8C;
+}
+
+.music-dedication h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    margin: 10px 0 20px;
+}
+
+.music-dedication p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: #79515E;
+}
+
+.dedication-footer {
+    display: block;
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #A66B77;
+}
+
+/* Pulsante per tornare alla homepage */
+.music-back {
+    display: inline-block;
+    padding: 12px 25px;
+    border: 1px solid #D6A0A8;
+    border-radius: 30px;
+    color: var(--cherry);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.music-back:hover {
+    background: var(--cherry);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Adattamento smartphone */
+@media (max-width: 600px) {
+
+    .music-page {
+        padding: 40px 16px;
+    }
+
+    .music-container {
+        gap: 25px;
+    }
+
+    .music-player {
+        padding: 20px;
+    }
+
+    .music-dedication {
+        padding: 30px 22px;
+    }
+
+}
+
+/* =====================================================
+   NUOVA DISPOSIZIONE - ALBUM DEI RICORDI
+===================================================== */
+
+/* Foto e scheda musicale affiancate */
+.music-album-row {
+    width: min(100%, 950px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 45px;
+}
+
+/* Fotografia leggermente inclinata */
+.music-cover {
+    width: 110%;
+    justify-self: center;
+    transform: rotate(-3deg);
+}
+
+.music-cover:hover {
+    transform: rotate(-1deg) translateY(-5px);
+}
+
+/* Scheda della canzone, come una vecchia fotografia */
+.music-record {
+    padding: 35px 25px;
+    text-align: center;
+    background: #FFF9F0;
+    border: 1px solid #E5CFC0;
+    border-radius: 5px;
+    box-shadow: 0 15px 35px rgba(113, 55, 68, 0.16);
+    transform: rotate(2deg);
+    transition: transform 0.4s ease;
+}
+
+.music-record:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+/* Lettore Spotify dentro la scheda */
+.music-record .music-player {
+    width: 100%;
+    padding: 20px 0 0;
+    margin-top: 20px;
+    background: transparent;
+    border: none;
+    border-top: 1px solid #E5CFC0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.music-record .music-player h3 {
+    font-size: 1.45rem;
+}
+
+/* Dedica sotto le due fotografie */
+.music-dedication {
+    width: min(100%, 850px);
+}
+
+/* Disposizione su schermi piccoli */
+@media (max-width: 700px) {
+
+    .music-album-row {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        max-width: 480px;
+    }
+
+    .music-cover {
+        transform: rotate(-2deg);
+    }
+
+    .music-record {
+        transform: rotate(1deg);
+    }
+
+}
+/* =====================================================
+   FOTOGRAFIA CON DEDICA SOTTOSTANTE
+===================================================== */
+
+.music-photo-dedication {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* La dedica segue la larghezza della fotografia */
+.music-photo-dedication .music-dedication {
+    width: 100%;
+    margin-top: 0;
+    text-align: center;
+}

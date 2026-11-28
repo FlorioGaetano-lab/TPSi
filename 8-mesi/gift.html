@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Una sorpresa per te ♡</title>
+
+    <!-- Font del sito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Foglio di stile principale -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="gift-page">
+
+    <main class="gift-container">
+
+        <!-- Intestazione -->
+        <header class="gift-header">
+            <p class="gift-eyebrow">Un piccolo pensiero per te</p>
+            <h1>Ho preparato qualcosa...</h1>
+            <p>Ma prima dovrai scartarlo!</p>
+        </header>
+
+        <!-- Area del regalo ASCII -->
+        <section class="gift-area">
+
+            <!-- Il regalo ASCII è già visibile e cliccabile -->
+            <button class="gift-ascii-button" id="gift-ascii-button"
+                    type="button" aria-label="Apri il regalo">
+
+                <canvas id="gift-canvas" width="1000" height="700">
+                    Il tuo browser non supporta Canvas.
+                </canvas>
+
+            </button>
+
+            <!-- Istruzione per aprire il regalo -->
+            <p class="gift-instruction" id="gift-instruction">
+                Tocca il regalo per scoprire la sorpresa ♡
+            </p>
+
+            <!-- Dedica personale -->
+            <p class="gift-message" id="gift-message" hidden>
+                <!-- SCRIVI QUI LA TUA DEDICA PERSONALE -->
+                <span>Per te, amore mio,</span><br>
+                <span>un piccolo pensiero per ricordarti quanto ti amo.</span><br>
+            </p>
+
+        </section>
+
+        <!-- Ritorno alla homepage -->
+        <a href="index.html" class="gift-back">
+            <span>♡</span>
+            Torna al nostro piccolo mondo
+            <span>←</span>
+        </a>
+
+    </main>
+
+    <!-- Script della pagina regalo -->
+    <script src="js/gift.js" defer></script>
+
+</body>
+</html>
